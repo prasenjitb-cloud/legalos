@@ -1,11 +1,14 @@
 import os
 import json
 import argparse
+import langchain_ollama
 
 import chatbot.legalos_rag.runRag
 import chatbot.legalos_rag.workflow
 import pathlib
 import chatbot.legalos_rag
+import chatbot.legalos_rag.retrieval.retriever as retriever
+import chatbot.legalos_rag.sources.acts
 
 # -------------------- SINGLE RAG INVOCATION --------------------
 
@@ -124,6 +127,40 @@ def run_rag_loop(
                 print(c.page, c.quote)
 
 
+def run_agentic_loop(config: dict) -> None:
+    """
+    Run the interactive session with the agentic split -> retrieve -> answer graph.
+    """
+
+    # Phase one (split, rewrite) and phase two (asks, select, write) models.
+    phase_one = langchain_ollama.ChatOllama(
+        model=config["model"]["model_name"], temperature=0, options={"seed": 0}
+    )
+    answer_model = langchain_ollama.ChatOllama(
+        model=config["answer_model"], temperature=0, options={"seed": 0}
+    )
+    # Load the Acts and the vector database once for the whole session.
+    acts = chatbot.legalos_rag.sources.acts.load_acts(config)
+    vectorstore = retriever.open_vectorstore(config["vectordbpath"])
+    graph = chatbot.legalos_rag.workflow.build_agentic_graph(
+        acts, vectorstore, phase_one, answer_model, config["prompts"]
+    )
+
+    while True:
+        query = input("\nAsk a legal question (type 'exit' to quit): ").strip()
+
+        # Check for exit commands
+        if query.lower() in {"exit", "quit", "q"}:
+            print("Exiting.")
+            break
+
+        if not query:
+            print("Empty question. Try again.")
+            continue
+
+        state = graph.invoke({"query": query})
+        print(state["reply"])
+
 
 # -------------------- ENTRY POINT --------------------
 def main():
@@ -152,6 +189,11 @@ def main():
     # Load configuration from JSON file
     with config_path.open("r", encoding="utf-8") as f:
         config: dict = json.load(f)
+
+    # The agentic config has a second model for writing answers.
+    if "answer_model" in config:
+        run_agentic_loop(config)
+        return
 
     # Validate config and initialize SLM (returns 5 values)
     db_path, prompt_template, slm, model_name, logging = chatbot.legalos_rag.ensure_requirements(config)

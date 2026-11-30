@@ -150,3 +150,13 @@ This writes `factsDB/actSections/review.json` and prints one result per Act. MVA
 ## Retrieval
 
 `retrieval/retriever.py` finds the sections for a question. It first picks the Act: an Act the question names wins; otherwise the Acts vote with their closest PDF passages in the vector database. Inside that Act it ranks sections by keyword search (`rank_bm25` over 1,200-character excerpts, `retrieval/keywordSearch.py`) and vector search, merges the two rankings by rank (1 / (60 + rank)), and returns the top 8 complete sections. `sources/acts.py` reads the Act files once at start-up and builds each Act's keyword index.
+
+## Agentic flow
+
+The agentic configuration uses the same interactive entry point as the original pipeline:
+
+```bash
+python -m chatbot.main --config config/agentic_v1.json
+```
+
+`config/agentic_v1.json` lists the Acts the chatbot uses (`acts`; MVA is left out because it fails the PDF check), the two models and the four prompts. The graph runs split → retrieve → answer: the 3B model splits the question and rewrites search phrases, retrieval returns the top sections of one Act, and the 4B model finds the asks, selects one or two sections per ask and writes plain sentences, each with an exact quote. `answer/checks.py` drops sentences whose quote is not in the section, whose numbers are not backed, or which drift from their quote; `answer/composer.py` joins the rest and adds the quotes as "Relevant law".

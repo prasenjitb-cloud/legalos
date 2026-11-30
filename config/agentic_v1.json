@@ -1,0 +1,13 @@
+{
+  "vectordbpath": "./vectorDB",
+  "model": {"model_name": "qwen2.5:3b-instruct"},
+  "answer_model": "qwen3:4b-instruct-2507-q4_K_M",
+  "acts_directory": "./factsDB/actSections",
+  "acts": ["posh_2013", "hma_1955", "jja_2015", "cgst_2017", "cpa_2019"],
+  "prompts": {
+    "splitter": "Split the user's legal question only when it asks about separate legal matters. Keep related issues in one part. Example: What is the appeal deadline and where do I file it?\n{{\"parts\":[{{\"question\":\"What is the appeal deadline and where do I file it?\"}}]}}\n\nQuestion: {question}\nReturn the JSON object now.",
+    "asks": "Worked example (invented Act):\nQuestion: A tenant received an eviction notice.\nAnswer: {{\"asks\": [\"whether the notice is valid\", \"deadline to challenge it\"]}}\n\nQuestion: {question}\n\nList one to three short things the user wants to know, in plain words. Do not answer the question. Return the JSON object now.",
+    "selector": "Worked example (invented Act):\nQuestion: A tenant wants to appeal a rent order.\nAsk: where is the appeal filed?\nCandidates: E1. Section 7 (Appeals): An appeal may be filed with the appellate authority.\nOutput: {{\"chosen\":[\"E1\"]}}\n\nQuestion: {question}\nAsk: {ask}\nCandidates:\n{sections}\n\nChoose the one or two sections that directly answer this ask. Return the JSON object now.",
+    "writer": "Worked example (invented Act):\nQuestion: Can a tenant appeal?\nAsk: where and by when?\nSections: Section 7: An appeal goes to the authority within thirty days.\nAnswer: {{\"lead\":\"Yes, an appeal is possible.\",\"sentences\":[{{\"text\":\"File it with the authority within thirty days.\",\"section\":\"7\",\"quote\":\"An appeal goes to the authority within thirty days.\"}}]}}\n\nQuestion: {question}\nAsk: {ask}\nSections:\n{sections}\n\nAnswer this ask for the person in plain words. The lead is one short direct answer. Each sentence is one plain point; quote the exact words from its section that support it. Keep the person's facts exactly as given in the question. Say what the law allows and what the person must do first; never say a step is not needed unless the quote says so. Do not say that the law or Act does not mention, specify, state, say, provide, or cover something, and do not say there is no deadline. Return the JSON object now."
+  }
+}

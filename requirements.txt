@@ -39,3 +39,6 @@ langchain-ollama
 
 # BM25 keyword search over Act section excerpts
 rank-bm25
+
+# Response schemas for constrained model output
+pydantic
