@@ -1,0 +1,67 @@
+[
+  {
+    "id": "b01",
+    "section": "POSH",
+    "question": "My boss keeps sending me personal messages late at night. Does this count as sexual harassment? What is my recourse?"
+  },
+  {
+    "id": "b02",
+    "section": "POSH",
+    "question": "I want to file a complaint, but my company doesn't have an Internal Committee (IC). What do I do?"
+  },
+  {
+    "id": "b03",
+    "section": "HMA",
+    "question": "My husband has abandoned me. I have not been in contact with him for over 5 years. Can I remarry?"
+  },
+  {
+    "id": "b04",
+    "section": "HMA",
+    "question": "My wife and I both want a divorce. I want to ensure I get custody of my child."
+  },
+  {
+    "id": "b12",
+    "section": "CGST",
+    "question": "I received a Show Cause Notice for a mismatch in GSTR-3B and GSTR-2A. How do I reply to this?"
+  },
+  {
+    "id": "b13",
+    "section": "Consumer Protection Act",
+    "question": "I received a fake or damaged product, and the seller is refusing to pick it up or refund my money."
+  },
+  {
+    "id": "b14",
+    "section": "Consumer Protection Act",
+    "question": "I joined a course because the advertisement said 'Guaranteed Placement,' but now they say it was just a marketing slogan. Can I sue for my fees?"
+  },
+  {
+    "id": "h2",
+    "section": "HMA",
+    "question": "My husband left me 3 years ago and hasn't come back. Can I get a divorce, and when can I remarry?"
+  },
+  {
+    "id": "h1",
+    "section": "HMA",
+    "question": "My wife and I both want a divorce by mutual consent. How long does it take?"
+  },
+  {
+    "id": "p2",
+    "section": "POSH",
+    "question": "The committee wants to settle my harassment case. Can they offer me money to close it, and how long can the inquiry take?"
+  },
+  {
+    "id": "j1",
+    "section": "JJA",
+    "question": "We are an Indian couple living in India and want to adopt an orphan. What is the process?"
+  },
+  {
+    "id": "j2",
+    "section": "JJA",
+    "question": "My 17-year-old nephew is accused of a serious crime. Will he be tried as an adult?"
+  },
+  {
+    "id": "g2",
+    "section": "CGST",
+    "question": "My business crossed the GST threshold last month. By when must I register?"
+  }
+]

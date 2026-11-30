@@ -71,6 +71,7 @@ Use a different config file to change the vector DB, template, or question set.
 - **promptRunBatch.py** – Entrypoint: loads config, runs the batch, appends each result to `outputpath/run_<run_id>.jsonl`.
 - **config/** – Example config(s), e.g. `v1.json`.
 - **questionSet.json** – Example question set.
+- **questionSet3.json** – The 13 questions used to compare the merged and agentic pipelines (benchmarks b3 and b4).
 
 ## Evaluator and evaluatorPrompt
 
