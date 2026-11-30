@@ -36,3 +36,6 @@ qdrant-client
 
 # Used to run local SLM via Ollama (ChatOllama)
 langchain-ollama
+
+# BM25 keyword search over Act section excerpts
+rank-bm25

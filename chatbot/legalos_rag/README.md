@@ -146,3 +146,7 @@ To check the files against the PDFs after they change, run from the repository r
 ```
 
 This writes `factsDB/actSections/review.json` and prints one result per Act. MVA currently fails with 1 finding; the other five pass.
+
+## Retrieval
+
+`retrieval/retriever.py` finds the sections for a question. It first picks the Act: an Act the question names wins; otherwise the Acts vote with their closest PDF passages in the vector database. Inside that Act it ranks sections by keyword search (`rank_bm25` over 1,200-character excerpts, `retrieval/keywordSearch.py`) and vector search, merges the two rankings by rank (1 / (60 + rank)), and returns the top 8 complete sections. `sources/acts.py` reads the Act files once at start-up and builds each Act's keyword index.
