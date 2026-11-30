@@ -134,3 +134,15 @@ flowchart TD
 ## Logging
 
 The log file path is set in the config as `logging.logfile` (e.g. `chatbot/rag_runs.jsonl`). Each RAG run is appended as one JSONL line: timestamp, model, query, final_prompt, and parsed output, via `chatbot.legalos_rag.runRag.log_rag_run` from `run_rag_loop()` in `chatbot/main.py`. Config keys `logging.exclude_model_name` and `logging.exclude_prompt` control whether the model name and/or final prompt text are omitted from each log entry. Used for prompt-engineering iteration and review without re-running experiments.
+
+## Act sections
+
+Each of the six Acts is stored in `factsDB/actSections/<act_id>.json` with one record per numbered section (number, title, full text, pages), taken from the official PDF. The vector database only has fixed-size PDF chunks, so these files give the complete text of each section.
+
+To check the files against the PDFs after they change, run from the repository root:
+
+```bash
+.venv/bin/python -m chatbot.legalos_rag.sources.sourceReview --config config/act_sections.json
+```
+
+This writes `factsDB/actSections/review.json` and prints one result per Act. MVA currently fails with 1 finding; the other five pass.
