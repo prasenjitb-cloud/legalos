@@ -127,6 +127,31 @@ def run_rag_loop(
                 print(c.page, c.quote)
 
 
+def _agentic_steps(state: dict) -> dict:
+    """
+    Return what each agentic step produced, with sections shown by ID.
+    """
+
+    answers = []
+    for ask, answer in zip(state["asks"], state["answers"]):
+        answers.append({
+            "ask": ask,
+            "selected": [item["source_id"] for item in answer["sections"]],
+            "lead": answer["lead"],
+            "kept": [{"text": item["text"], "quote": item["quote"],
+                      "section": item["section"]["source_id"]} for item in answer["sentences"]],
+            "dropped": answer["dropped"],
+        })
+    return {
+        "parts": state["parts"],
+        "searches": state["searches"],
+        "evidence": [item["source_id"] for item in state["evidence"]],
+        "asks": state["asks"],
+        "answers": answers,
+        "reply": state["reply"],
+    }
+
+
 def run_agentic_loop(config: dict) -> None:
     """
     Run the interactive session with the agentic split -> retrieve -> answer graph.
@@ -160,6 +185,17 @@ def run_agentic_loop(config: dict) -> None:
 
         state = graph.invoke({"query": query})
         print(state["reply"])
+
+        # Log every step of the run as one JSON line, like the original loop.
+        chatbot.legalos_rag.runRag.log_rag_run(
+            query=query,
+            final_prompt=None,
+            output=_agentic_steps(state),
+            model=f"{config['model']['model_name']} + {config['answer_model']}",
+            log_file=pathlib.Path(config["logging"]["logfile"]),
+            exclude_model_name=config["logging"]["exclude_model_name"],
+            exclude_prompt=config["logging"]["exclude_prompt"],
+        )
 
 
 # -------------------- ENTRY POINT --------------------

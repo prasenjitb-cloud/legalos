@@ -78,7 +78,10 @@ class AgenticState(TypedDict, total=False):
 
     query: Required[str]
     parts: list[str]
+    searches: list[dict]
     evidence: list[dict]
+    asks: list[str]
+    answers: list[dict]
     reply: str
 
 
@@ -95,20 +98,24 @@ def build_agentic_graph(acts: dict, vectorstore, phase_one_slm, answer_slm, prom
     def retrieve_sections(state: AgenticState) -> dict:
         # Search once per part, keeping the full question for context.
         sections = []
+        searches = []
         for part in state["parts"]:
-            _, found = retriever.retrieve(
+            queries, found = retriever.retrieve(
                 acts, vectorstore, f"{state['query']} {part}", phase_one_slm
             )
+            # Remember each part's search phrases and results for the log.
+            searches.append({"part": part, "queries": queries,
+                             "sections": [item["source_id"] for item in found]})
             sections.extend(found)
         # Drop sections found for more than one part.
         unique = list({item["source_id"]: item for item in sections}.values())
         if not unique:
-            return {"evidence": []}
+            return {"searches": searches, "evidence": []}
         # Put sections the question names ("section 13B") first.
         named = references.resolve(acts, state["query"], unique[0]["act_id"])
         named_ids = {item["source_id"] for item in named}
         rest = [item for item in unique if item["source_id"] not in named_ids]
-        return {"evidence": named + rest}
+        return {"searches": searches, "evidence": named + rest}
 
     def answer_question(state: AgenticState) -> dict:
         # Find asks, select sections for each ask, then compose the reply.
@@ -121,7 +128,7 @@ def build_agentic_graph(acts: dict, vectorstore, phase_one_slm, answer_slm, prom
             answers.append(writer.write(
                 ask, state["query"], selected, answer_slm, prompts["writer"]
             ))
-        return {"reply": composer.compose(answers)}
+        return {"asks": asks, "answers": answers, "reply": composer.compose(answers)}
 
     builder = StateGraph(AgenticState)
     builder.add_node("split", split_question)

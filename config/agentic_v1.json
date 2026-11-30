@@ -2,6 +2,11 @@
   "vectordbpath": "./vectorDB",
   "model": {"model_name": "qwen2.5:3b-instruct"},
   "answer_model": "qwen3:4b-instruct-2507-q4_K_M",
+  "logging": {
+    "logfile": "chatbot/rag_runs.jsonl",
+    "exclude_model_name": false,
+    "exclude_prompt": true
+  },
   "acts_directory": "./factsDB/actSections",
   "acts": ["posh_2013", "hma_1955", "jja_2015", "cgst_2017", "cpa_2019"],
   "prompts": {

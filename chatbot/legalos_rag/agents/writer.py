@@ -36,8 +36,8 @@ def _schema(section_ids: list[str]) -> type[pydantic.BaseModel]:
     return Answer
 
 
-def _checked(result, by_id: dict, question: str) -> list[dict]:
-    """Keep the model's sentences that pass the checks.
+def _checked(result, by_id: dict, question: str) -> tuple[list[dict], list[dict]]:
+    """Split the model's sentences into kept and dropped.
 
     Args:
         result: Parsed writer output.
@@ -45,19 +45,22 @@ def _checked(result, by_id: dict, question: str) -> list[dict]:
         question: Original question.
 
     Returns:
-        list[dict]: Kept sentences.
+        tuple: Kept sentences and dropped sentences.
     """
     kept = []
+    dropped = []
     for item in result.sentences:
         section = by_id.get(item.section)
         if section is None or not checks.valid_sentence(item.text, item.quote, section["text"], question):
+            # Keep what was dropped so the log shows it.
+            dropped.append({"text": item.text, "quote": item.quote, "section": item.section})
             continue
         text = item.text.strip()
         # End every sentence cleanly so the composed reply reads well.
         if not text.endswith((".", "!", "?")):
             text += "."
         kept.append({"text": text, "quote": item.quote.strip(), "section": section})
-    return kept
+    return kept, dropped
 
 
 def write(ask: str, question: str, sections: list[dict], slm,
@@ -72,10 +75,10 @@ def write(ask: str, question: str, sections: list[dict], slm,
         prompt_template: Prompt with question, ask, and sections placeholders.
 
     Returns:
-        dict: Checked lead and sentences, and source sections.
+        dict: Checked lead and sentences, dropped sentences, and source sections.
     """
     if not sections:
-        return {"lead": "", "sentences": [], "sections": []}
+        return {"lead": "", "sentences": [], "dropped": [], "sections": []}
     # Sections are named by their own numbers; long ones show the part that fits the ask.
     by_id = {item["section"]: item for item in sections}
     text = "\n\n".join(
@@ -87,15 +90,17 @@ def write(ask: str, question: str, sections: list[dict], slm,
     schema = _schema(list(by_id))
     result = None
     sentences = []
+    dropped = []
     # Try once, and once more with a note if every sentence failed.
     for attempt_prompt in (prompt, prompt + _RETRY_NOTE):
         try:
             result = model.call(slm, attempt_prompt, schema)
         except Exception:
             continue
-        sentences = _checked(result, by_id, question)
+        sentences, failed = _checked(result, by_id, question)
+        dropped += failed
         if sentences:
             break
     # Keep the one-line lead only if it agrees with the kept sentences.
     lead = result.lead.strip() if result is not None and checks.valid_lead(result.lead, sentences, question) else ""
-    return {"lead": lead, "sentences": sentences, "sections": sections}
+    return {"lead": lead, "sentences": sentences, "dropped": dropped, "sections": sections}
