@@ -12,6 +12,7 @@ import chatbot.legalos_rag.agents.sectionSelector as section_selector
 import chatbot.legalos_rag.agents.writer as writer
 import chatbot.legalos_rag.answer.composer as composer
 import chatbot.legalos_rag.retrieval.retriever as retriever
+import chatbot.legalos_rag.sources.references as references
 
 
 class RAGState(TypedDict, total=False):
@@ -100,8 +101,14 @@ def build_agentic_graph(acts: dict, vectorstore, phase_one_slm, answer_slm, prom
             )
             sections.extend(found)
         # Drop sections found for more than one part.
-        evidence = list({item["source_id"]: item for item in sections}.values())
-        return {"evidence": evidence}
+        unique = list({item["source_id"]: item for item in sections}.values())
+        if not unique:
+            return {"evidence": []}
+        # Put sections the question names ("section 13B") first.
+        named = references.resolve(acts, state["query"], unique[0]["act_id"])
+        named_ids = {item["source_id"] for item in named}
+        rest = [item for item in unique if item["source_id"] not in named_ids]
+        return {"evidence": named + rest}
 
     def answer_question(state: AgenticState) -> dict:
         # Find asks, select sections for each ask, then compose the reply.
