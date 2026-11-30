@@ -23,8 +23,9 @@ rank-bm25
 sentence-transformers
 
 # ---- Vector DB ----
-langchain-qdrant
-qdrant-client
+# Same versions that built vectorDB; older clients cannot read it.
+langchain-qdrant==1.1.0
+qdrant-client==1.19.1
 
 # ---- Ollama integration ----
 langchain-ollama

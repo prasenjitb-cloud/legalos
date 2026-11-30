@@ -6,7 +6,7 @@
 
 | Item | Value |
 |---|---|
-| OS | Ubuntu 22.04 |
+| OS | Ubuntu 22.04 with Python 3.11 (the code needs 3.11; 22.04 ships 3.10) |
 | Size | At least 8 GB RAM (`m7i-flex.large`: 2 vCPU, 8 GB) plus a 4 GB swap file |
 | Disk | 30 GB |
 | Ports | 22 (SSH, your IP only) and 5000 (chat page) |
@@ -24,7 +24,9 @@ Run on the instance:
 sudo fallocate -l 4G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
 echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 
-sudo apt-get update -y && sudo apt-get install -y python3-venv python3-pip git
+sudo apt-get update -y && sudo apt-get install -y git
+# Python 3.11 from the deadsnakes PPA.
+sudo add-apt-repository -y ppa:deadsnakes/ppa && sudo apt-get install -y python3.11 python3.11-venv
 
 # Ollama, keeping one model in memory at a time.
 curl -fsSL https://ollama.com/install.sh | sh
@@ -41,7 +43,7 @@ On the instance, clone the branch to deploy:
 
 ```bash
 git clone --branch <branch> https://github.com/prasenjitb-cloud/legalos.git ~/legalos
-python3 -m venv ~/venv
+python3.11 -m venv ~/venv
 ~/venv/bin/pip install -r ~/legalos/aws_deployment/requirements.txt
 # Download the embedding model once so the server can start offline.
 ~/venv/bin/python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('BAAI/bge-small-en')"
