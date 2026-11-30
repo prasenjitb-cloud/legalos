@@ -25,7 +25,20 @@ The benchmark aggregates LLM evaluation results across a question set and comput
 # From legalos root (pick a config under benchmarks/config/)
 python -m benchmarking.calculateBenchmarkScore --config benchmarking/benchmarks/config/b1.json
 python -m benchmarking.calculateBenchmarkScore --config benchmarking/benchmarks/config/b2.json
+python -m benchmarking.calculateBenchmarkScore --config benchmarking/benchmarks/config/b3.json
+python -m benchmarking.calculateBenchmarkScore --config benchmarking/benchmarks/config/b4.json
 ```
+
+## Benchmarks
+
+| Benchmark | Pipeline | Question set | Score |
+|---|---|---|---|
+| b1 | Retrieve and answer | `questionSet.json` | 33.93% |
+| b2 | b1 + query rewriter | `questionSet.json` | 43.37% |
+| b3 | b2 (merged pipeline), re-run | `questionSet3.json` | 52.75% |
+| b4 | Agentic pipeline (`config/agentic_v1.json`) | `questionSet3.json` | 58.79% |
+
+b3 and b4 compare the merged and agentic pipelines on the same 13 questions, scored with the same `evaluate.py` rubric and Gemini 2.5 Flash as the judge. Their answers are in `test/promptTester/outputs/run_20261128_220217.jsonl` and `run_agentic_current_20261129.jsonl`. The two Motor Vehicles Act questions are left out because that Act is not in the agentic pipeline's sources. The b3 run answered "not found" on a few questions, which the rubric scores as full marks.
 
 ## Config Format
 
@@ -93,7 +106,11 @@ benchmarking/
 └── benchmarks/
     ├── b1
     ├── b2
+    ├── b3
+    ├── b4
     └── config/
         ├── b1.json
-        └── b2.json
+        ├── b2.json
+        ├── b3.json
+        └── b4.json
 ```

@@ -1,0 +1,53 @@
+{
+  "evaluator_file": "test/promptTester/evaluator/evaluationResults/evaluation_20261128_220217_20261129_033653.json",
+  "question_set_file": "test/promptTester/questionSet3.json",
+  "benchmark_avg_score": 14.77,
+  "benchmark_avg_percentage": 52.75,
+  "sections": {
+    "POSH": {
+      "avg_score": 12.33,
+      "avg_percentage": 44.05,
+      "support_metrics": {
+        "explanation_provided_rate": 100.0,
+        "citation_rate": 100.0,
+        "avg_retrieved_chunks": 4.333333333333333
+      }
+    },
+    "HMA": {
+      "avg_score": 13.25,
+      "avg_percentage": 47.32,
+      "support_metrics": {
+        "explanation_provided_rate": 100.0,
+        "citation_rate": 100.0,
+        "avg_retrieved_chunks": 5.0
+      }
+    },
+    "CGST": {
+      "avg_score": 28.0,
+      "avg_percentage": 100.0,
+      "support_metrics": {
+        "explanation_provided_rate": 0.0,
+        "citation_rate": 0.0,
+        "avg_retrieved_chunks": 5.0
+      }
+    },
+    "Consumer Protection Act": {
+      "avg_score": 1.0,
+      "avg_percentage": 3.57,
+      "support_metrics": {
+        "explanation_provided_rate": 50.0,
+        "citation_rate": 0.0,
+        "avg_retrieved_chunks": 5.0
+      }
+    },
+    "JJA": {
+      "avg_score": 22.0,
+      "avg_percentage": 78.57,
+      "support_metrics": {
+        "explanation_provided_rate": 100.0,
+        "citation_rate": 100.0,
+        "avg_retrieved_chunks": 4.0
+      }
+    }
+  }
+}

@@ -5,19 +5,27 @@ torch
 
 # ---- Web API ----
 flask
-flask-cors
 
 # ---- Core LangChain ----
 langchain-core
 langchain-community
 langchain-huggingface
+langchain-text-splitters
+
+# ---- Agentic graph ----
+langgraph>=1.2,<1.3
+pydantic
+
+# ---- Keyword search ----
+rank-bm25
 
 # ---- Embeddings ----
 sentence-transformers
 
 # ---- Vector DB ----
-langchain-qdrant
-qdrant-client
+# Same versions that built vectorDB; older clients cannot read it.
+langchain-qdrant==1.1.0
+qdrant-client==1.19.1
 
 # ---- Ollama integration ----
 langchain-ollama

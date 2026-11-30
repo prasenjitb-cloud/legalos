@@ -1,0 +1,5 @@
+{
+    "batchResultFile": "test/promptTester/evaluator/evaluationResults/evaluation_20261128_220217_20261129_033653.json",
+    "questionSetFile": "test/promptTester/questionSet3.json",
+    "outputpath": "benchmarking/benchmarks/b3"
+}

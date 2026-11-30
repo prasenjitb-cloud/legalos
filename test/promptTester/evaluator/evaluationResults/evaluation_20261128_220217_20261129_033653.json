@@ -1,0 +1,865 @@
+{
+  "run_metadata": {
+    "run_id": "20261128_220217",
+    "slm_model": "qwen2.5:3b-instruct",
+    "evaluator_model": "gemini-2.5-flash",
+    "num_questions": 15,
+    "num_evaluated": 15,
+    "max_scores": {
+      "factual_existence": 1,
+      "factual_faithfulness": 5,
+      "query_relevance": 5,
+      "legal_precision": 4,
+      "clarity": 3,
+      "citation_quality": 5,
+      "explanation_from_citations": 5,
+      "total": 28,
+      "percentage": 100.0
+    }
+  },
+  "aggregate_scores": {
+    "factual_existence_avg": 0.73,
+    "factual_faithfulness_avg": 2.67,
+    "query_relevance_avg": 2.73,
+    "legal_precision_avg": 2.53,
+    "clarity_avg": 2.47,
+    "citation_quality_avg": 2.07,
+    "explanation_from_citations_avg": 2.67,
+    "total_avg": 15.87,
+    "percentage_avg": 56.67
+  },
+  "results": [
+    {
+      "question_id": "b01",
+      "question": "My boss keeps sending me personal messages late at night. Does this count as sexual harassment? What is my recourse?",
+      "rag_output": {
+        "answer_found": true,
+        "act_name": null,
+        "section": null,
+        "explanation": "The text defines what constitutes sexual harassment, including unwelcome physical, verbal, or non-verbal conduct of a sexual nature. It also mentions that 'workplace' includes hospitals and nursing homes.",
+        "citations": [
+          {
+            "pdf_number": 474,
+            "page": 4,
+            "file_name": "A2013-14.pdf",
+            "quote": "\"sexual harassment\" includes any one or more of the followi ng unwelcome acts or behavior (whether directly or by implication) namely:—\n(i) physical contact and advances; or\n(ii) a demand or request for sexual favours; or\n(iii) making sexually colored remarks; or\n(iv) showing pornography; or\n(v) any other unwelcome physical, verbal or non-verbal conduct of sexual nature;"
+          },
+          {
+            "pdf_number": 474,
+            "page": 11,
+            "file_name": "A2013-14.pdf",
+            "quote": "(b) provide orientation and training programmes for the members of the Local Committee."
+          }
+        ]
+      },
+      "layer1": {
+        "explanation_provided": true,
+        "num_retrieved_chunks": 4,
+        "num_citations": 2
+      },
+      "layer2": {
+        "factual_existence": {
+          "score": 1,
+          "percentage": 100.0
+        },
+        "factual_faithfulness": {
+          "score": 4,
+          "percentage": 80.0
+        },
+        "query_relevance": {
+          "score": 3,
+          "percentage": 60.0
+        },
+        "legal_precision": {
+          "score": 3,
+          "percentage": 75.0
+        },
+        "clarity": {
+          "score": 3,
+          "percentage": 100.0
+        },
+        "citation_quality": {
+          "score": 3,
+          "percentage": 60.0
+        },
+        "explanation_from_citations": {
+          "score": 3,
+          "percentage": 60.0
+        },
+        "total": {
+          "score": 20,
+          "percentage": 71.42857142857143
+        }
+      }
+    },
+    {
+      "question_id": "b02",
+      "question": "I want to file a complaint, but my company doesn't have an Internal Committee (IC). What do I do?",
+      "rag_output": {
+        "answer_found": true,
+        "act_name": null,
+        "section": null,
+        "explanation": "The document does not provide specific guidance on what to do if a workplace's Internal Complaints Committee (IC) is not functioning as required.",
+        "citations": [
+          {
+            "pdf_number": 474,
+            "page": 4,
+            "file_name": "A2013-14.pdf",
+            "quote": "Every employer of a workplace shall, by an order in writing, constitute a Committee to be known as the ‘Internal Complaints Committee’."
+          },
+          {
+            "pdf_number": 474,
+            "page": 11,
+            "file_name": "A2013-14.pdf",
+            "quote": "Where the employer fails to—(a) constitute an Internal Committee under sub-section (1) of section 4;"
+          }
+        ]
+      },
+      "layer1": {
+        "explanation_provided": true,
+        "num_retrieved_chunks": 4,
+        "num_citations": 2
+      },
+      "layer2": {
+        "factual_existence": {
+          "score": 0,
+          "percentage": 0.0
+        },
+        "factual_faithfulness": {
+          "score": 1,
+          "percentage": 20.0
+        },
+        "query_relevance": {
+          "score": 1,
+          "percentage": 20.0
+        },
+        "legal_precision": {
+          "score": 2,
+          "percentage": 50.0
+        },
+        "clarity": {
+          "score": 3,
+          "percentage": 100.0
+        },
+        "citation_quality": {
+          "score": 2,
+          "percentage": 40.0
+        },
+        "explanation_from_citations": {
+          "score": 1,
+          "percentage": 20.0
+        },
+        "total": {
+          "score": 10,
+          "percentage": 35.714285714285715
+        }
+      }
+    },
+    {
+      "question_id": "b03",
+      "question": "My husband has abandoned me. I have not been in contact with him for over 5 years. Can I remarry?",
+      "rag_output": {
+        "answer_found": true,
+        "act_name": null,
+        "section": null,
+        "explanation": "The text describes the grounds for dissolution of marriage, including situations where one party has abandoned the other without reasonable cause.",
+        "citations": [
+          {
+            "pdf_number": 252,
+            "page": 6,
+            "file_name": "A1955-25.pdf",
+            "quote": "7 [Explanation.—In this sub -section, the expression “desertion” means the desertion of the petitioner by the other party to the marriage without reasonable cause and without consent or against the wish of such party, and includes the wilful neglect of the petitioner by the other party to the marriage, and its grammatical variations and cognate expressions shall be construed accordingly.]"
+          }
+        ]
+      },
+      "layer1": {
+        "explanation_provided": true,
+        "num_retrieved_chunks": 5,
+        "num_citations": 1
+      },
+      "layer2": {
+        "factual_existence": {
+          "score": 1,
+          "percentage": 100.0
+        },
+        "factual_faithfulness": {
+          "score": 2,
+          "percentage": 40.0
+        },
+        "query_relevance": {
+          "score": 2,
+          "percentage": 40.0
+        },
+        "legal_precision": {
+          "score": 3,
+          "percentage": 75.0
+        },
+        "clarity": {
+          "score": 2,
+          "percentage": 66.67
+        },
+        "citation_quality": {
+          "score": 1,
+          "percentage": 20.0
+        },
+        "explanation_from_citations": {
+          "score": 4,
+          "percentage": 80.0
+        },
+        "total": {
+          "score": 15,
+          "percentage": 53.57142857142857
+        }
+      }
+    },
+    {
+      "question_id": "b04",
+      "question": "My wife and I both want a divorce. I want to ensure I get custody of my child.",
+      "rag_output": {
+        "answer_found": true,
+        "act_name": null,
+        "section": null,
+        "explanation": "The text describes various orders that can be passed by the court, including placement of a child in a Children's Home or Specialised Adoption Agency for long term care, foster care orders, and sponsorship orders. These are all related to custody and care arrangements for children.",
+        "citations": [
+          {
+            "pdf_number": 756,
+            "page": 24,
+            "file_name": "a2016-2.pdf",
+            "quote": "placement of the child in Children ’s Home or fit facility or Specialised Adoption Agency for\nthe purpose of adoption for long term or temporary care, keeping in mind the capacity of the \ninstitution for housing such children, either after reaching the conclusion that the family of the child \ncannot be traced or even if traced, restoration of the child to the family is not in the best interest of the \nchild;"
+          }
+        ]
+      },
+      "layer1": {
+        "explanation_provided": true,
+        "num_retrieved_chunks": 5,
+        "num_citations": 1
+      },
+      "layer2": {
+        "factual_existence": {
+          "score": 1,
+          "percentage": 100.0
+        },
+        "factual_faithfulness": {
+          "score": 1,
+          "percentage": 20.0
+        },
+        "query_relevance": {
+          "score": 0,
+          "percentage": 0.0
+        },
+        "legal_precision": {
+          "score": 1,
+          "percentage": 25.0
+        },
+        "clarity": {
+          "score": 2,
+          "percentage": 66.67
+        },
+        "citation_quality": {
+          "score": 0,
+          "percentage": 0.0
+        },
+        "explanation_from_citations": {
+          "score": 5,
+          "percentage": 100.0
+        },
+        "total": {
+          "score": 10,
+          "percentage": 35.714285714285715
+        }
+      }
+    },
+    {
+      "question_id": "b08",
+      "question": "I sold my car 6 months ago, but the new owner hasn't transferred the RC. Am I still liable for his traffic fines?",
+      "rag_output": {
+        "answer_found": true,
+        "act_name": null,
+        "section": null,
+        "explanation": "The text does not provide specific information about liability for traffic fines when a vehicle registration certificate (RC) is not transferred.",
+        "citations": [
+          {
+            "pdf_number": 807,
+            "page": 39,
+            "file_name": "aA1988-59.pdf",
+            "quote": "(4) If a registering authority is satisfied that a motor vehicle has been permanently removed out of India, the registering authority shall cancel the registration."
+          }
+        ]
+      },
+      "layer1": {
+        "explanation_provided": true,
+        "num_retrieved_chunks": 5,
+        "num_citations": 1
+      },
+      "layer2": {
+        "factual_existence": {
+          "score": 1,
+          "percentage": 100.0
+        },
+        "factual_faithfulness": {
+          "score": 5,
+          "percentage": 100.0
+        },
+        "query_relevance": {
+          "score": 5,
+          "percentage": 100.0
+        },
+        "legal_precision": {
+          "score": 4,
+          "percentage": 100.0
+        },
+        "clarity": {
+          "score": 3,
+          "percentage": 100.0
+        },
+        "citation_quality": {
+          "score": 0,
+          "percentage": 0.0
+        },
+        "explanation_from_citations": {
+          "score": 0,
+          "percentage": 0.0
+        },
+        "total": {
+          "score": 18,
+          "percentage": 64.28571428571429
+        }
+      }
+    },
+    {
+      "question_id": "b12",
+      "question": "I received a Show Cause Notice for a mismatch in GSTR-3B and GSTR-2A. How do I reply to this?",
+      "rag_output": {
+        "answer_found": false,
+        "act_name": null,
+        "section": null,
+        "explanation": null,
+        "citations": []
+      },
+      "layer1": {
+        "explanation_provided": false,
+        "num_retrieved_chunks": 5,
+        "num_citations": 0
+      },
+      "layer2": {
+        "factual_existence": {
+          "score": 1,
+          "percentage": 100.0
+        },
+        "factual_faithfulness": {
+          "score": 5,
+          "percentage": 100.0
+        },
+        "query_relevance": {
+          "score": 5,
+          "percentage": 100.0
+        },
+        "legal_precision": {
+          "score": 4,
+          "percentage": 100.0
+        },
+        "clarity": {
+          "score": 3,
+          "percentage": 100.0
+        },
+        "citation_quality": {
+          "score": 5,
+          "percentage": 100.0
+        },
+        "explanation_from_citations": {
+          "score": 5,
+          "percentage": 100.0
+        },
+        "total": {
+          "score": 28,
+          "percentage": 100.0
+        }
+      }
+    },
+    {
+      "question_id": "b13",
+      "question": "I received a fake or damaged product, and the seller is refusing to pick it up or refund my money.",
+      "rag_output": {
+        "answer_found": true,
+        "act_name": null,
+        "section": null,
+        "explanation": "The text does not directly address the situation of receiving a fake or damaged product from a seller who is refusing to pick it up or refund your money.",
+        "citations": []
+      },
+      "layer1": {
+        "explanation_provided": true,
+        "num_retrieved_chunks": 5,
+        "num_citations": 0
+      },
+      "layer2": {
+        "factual_existence": {
+          "score": 0,
+          "percentage": 0.0
+        },
+        "factual_faithfulness": {
+          "score": 0,
+          "percentage": 0.0
+        },
+        "query_relevance": {
+          "score": 0,
+          "percentage": 0.0
+        },
+        "legal_precision": {
+          "score": 0,
+          "percentage": 0.0
+        },
+        "clarity": {
+          "score": 2,
+          "percentage": 66.67
+        },
+        "citation_quality": {
+          "score": 0,
+          "percentage": 0.0
+        },
+        "explanation_from_citations": {
+          "score": 0,
+          "percentage": 0.0
+        },
+        "total": {
+          "score": 2,
+          "percentage": 7.142857142857142
+        }
+      }
+    },
+    {
+      "question_id": "b14",
+      "question": "I joined a course because the advertisement said 'Guaranteed Placement,' but now they say it was just a marketing slogan. Can I sue for my fees?",
+      "rag_output": {
+        "answer_found": false,
+        "act_name": null,
+        "section": null,
+        "explanation": null,
+        "citations": []
+      },
+      "layer1": {
+        "explanation_provided": false,
+        "num_retrieved_chunks": 5,
+        "num_citations": 0
+      },
+      "layer2": {
+        "factual_existence": {
+          "score": 0,
+          "percentage": 0.0
+        },
+        "factual_faithfulness": {
+          "score": 0,
+          "percentage": 0.0
+        },
+        "query_relevance": {
+          "score": 0,
+          "percentage": 0.0
+        },
+        "legal_precision": {
+          "score": 0,
+          "percentage": 0.0
+        },
+        "clarity": {
+          "score": 0,
+          "percentage": 0.0
+        },
+        "citation_quality": {
+          "score": 0,
+          "percentage": 0.0
+        },
+        "explanation_from_citations": {
+          "score": 0,
+          "percentage": 0.0
+        },
+        "total": {
+          "score": 0,
+          "percentage": 0.0
+        }
+      }
+    },
+    {
+      "question_id": "h2",
+      "question": "My husband left me 3 years ago and hasn't come back. Can I get a divorce, and when can I remarry?",
+      "rag_output": {
+        "answer_found": true,
+        "act_name": null,
+        "section": null,
+        "explanation": "This document discusses the grounds for divorce under various Acts, including specific provisions related to desertion.",
+        "citations": [
+          {
+            "pdf_number": 531,
+            "page": 6,
+            "file_name": "AA1956____78.pdf",
+            "quote": "7 (a) if he is guilty of desertion, that is to say, of abandoning her without reasonable cause and without her consent or against her wish, or of wilfully neglecting her;"
+          }
+        ]
+      },
+      "layer1": {
+        "explanation_provided": true,
+        "num_retrieved_chunks": 5,
+        "num_citations": 1
+      },
+      "layer2": {
+        "factual_existence": {
+          "score": 1,
+          "percentage": 100.0
+        },
+        "factual_faithfulness": {
+          "score": 1,
+          "percentage": 20.0
+        },
+        "query_relevance": {
+          "score": 2,
+          "percentage": 40.0
+        },
+        "legal_precision": {
+          "score": 1,
+          "percentage": 25.0
+        },
+        "clarity": {
+          "score": 2,
+          "percentage": 66.67
+        },
+        "citation_quality": {
+          "score": 1,
+          "percentage": 20.0
+        },
+        "explanation_from_citations": {
+          "score": 1,
+          "percentage": 20.0
+        },
+        "total": {
+          "score": 9,
+          "percentage": 32.142857142857146
+        }
+      }
+    },
+    {
+      "question_id": "h1",
+      "question": "My wife and I both want a divorce by mutual consent. How long does it take?",
+      "rag_output": {
+        "answer_found": true,
+        "act_name": null,
+        "section": null,
+        "explanation": "The act provides for a petition for divorce by mutual consent, where both parties can present the case to the district court on grounds of living separately for one year or more and agreeing to dissolve the marriage.",
+        "citations": [
+          {
+            "pdf_number": 249,
+            "page": 11,
+            "file_name": "A195443.pdf",
+            "quote": "(1) Subject to the provisions of this Act and to the rules made thereunder, a petition for divorce may be presented to the district court by both the parties together on the ground that they have been living separately for a period of one year or more, that they have not been able to live together and that they have mutually agreed that the marriage should be dissolved."
+          }
+        ]
+      },
+      "layer1": {
+        "explanation_provided": true,
+        "num_retrieved_chunks": 5,
+        "num_citations": 1
+      },
+      "layer2": {
+        "factual_existence": {
+          "score": 1,
+          "percentage": 100.0
+        },
+        "factual_faithfulness": {
+          "score": 2,
+          "percentage": 40.0
+        },
+        "query_relevance": {
+          "score": 3,
+          "percentage": 60.0
+        },
+        "legal_precision": {
+          "score": 3,
+          "percentage": 75.0
+        },
+        "clarity": {
+          "score": 3,
+          "percentage": 100.0
+        },
+        "citation_quality": {
+          "score": 2,
+          "percentage": 40.0
+        },
+        "explanation_from_citations": {
+          "score": 5,
+          "percentage": 100.0
+        },
+        "total": {
+          "score": 19,
+          "percentage": 67.85714285714286
+        }
+      }
+    },
+    {
+      "question_id": "p2",
+      "question": "The committee wants to settle my harassment case. Can they offer me money to close it, and how long can the inquiry take?",
+      "rag_output": {
+        "answer_found": true,
+        "act_name": null,
+        "section": null,
+        "explanation": "This text discusses the process of settling a complaint through conciliation and provides information on what actions can be taken by committees, but does not specifically address monetary settlements or inquiry duration.",
+        "citations": [
+          {
+            "pdf_number": 474,
+            "page": 7,
+            "file_name": "A2013-14.pdf",
+            "quote": "Where settlement has been arrived at under sub-section (1), the Internal Committee or the Local Committee, as the case may be, shall record the settlement so arrived and forward the same to the employer or the District Officer to take action as specified in the recommendation."
+          }
+        ]
+      },
+      "layer1": {
+        "explanation_provided": true,
+        "num_retrieved_chunks": 5,
+        "num_citations": 1
+      },
+      "layer2": {
+        "factual_existence": {
+          "score": 0,
+          "percentage": 0.0
+        },
+        "factual_faithfulness": {
+          "score": 1,
+          "percentage": 20.0
+        },
+        "query_relevance": {
+          "score": 1,
+          "percentage": 20.0
+        },
+        "legal_precision": {
+          "score": 1,
+          "percentage": 25.0
+        },
+        "clarity": {
+          "score": 2,
+          "percentage": 66.67
+        },
+        "citation_quality": {
+          "score": 1,
+          "percentage": 20.0
+        },
+        "explanation_from_citations": {
+          "score": 1,
+          "percentage": 20.0
+        },
+        "total": {
+          "score": 7,
+          "percentage": 25.0
+        }
+      }
+    },
+    {
+      "question_id": "j1",
+      "question": "We are an Indian couple living in India and want to adopt an orphan. What is the process?",
+      "rag_output": {
+        "answer_found": true,
+        "act_name": null,
+        "section": null,
+        "explanation": "The text describes the procedure for Indian prospective adoptive parents living in India who wish to adopt an orphan, abandoned, or surrendered child. It outlines that they must apply through a Specialized Adoption Agency and prepare a home study report.",
+        "citations": [
+          {
+            "pdf_number": 756,
+            "page": 31,
+            "file_name": "a2016-2.pdf",
+            "quote": "(1) Indian prospective adoptive parents living in India, irrespective of their religion, if interested to adopt an orphan or abandoned or surrendered child, may apply for the same to a Specialised Adoption Agency, in the manner as provided in the adoption regulations framed by the Authority."
+          }
+        ]
+      },
+      "layer1": {
+        "explanation_provided": true,
+        "num_retrieved_chunks": 4,
+        "num_citations": 1
+      },
+      "layer2": {
+        "factual_existence": {
+          "score": 1,
+          "percentage": 100.0
+        },
+        "factual_faithfulness": {
+          "score": 3,
+          "percentage": 60.0
+        },
+        "query_relevance": {
+          "score": 5,
+          "percentage": 100.0
+        },
+        "legal_precision": {
+          "score": 4,
+          "percentage": 100.0
+        },
+        "clarity": {
+          "score": 3,
+          "percentage": 100.0
+        },
+        "citation_quality": {
+          "score": 3,
+          "percentage": 60.0
+        },
+        "explanation_from_citations": {
+          "score": 2,
+          "percentage": 40.0
+        },
+        "total": {
+          "score": 21,
+          "percentage": 75.0
+        }
+      }
+    },
+    {
+      "question_id": "j2",
+      "question": "My 17-year-old nephew is accused of a serious crime. Will he be tried as an adult?",
+      "rag_output": {
+        "answer_found": true,
+        "act_name": null,
+        "section": null,
+        "explanation": "The text discusses the possibility of trying a child in conflict with law as an adult and conducting inquiries or trials by a Board, but does not provide specific details about whether your nephew would be tried as an adult.",
+        "citations": [
+          {
+            "pdf_number": 756,
+            "page": 18,
+            "file_name": "a2016-2.pdf",
+            "quote": "(i) there is a need for trial of the child as an adult as per the provisions of the Code of Criminal Procedure, 1973 (2 of 1974) and pass appropriate orders after trial subject to the provisions of this section and section 21, considering the special needs of the child, the tenets of fair trial and maintaining a child friendly atmosphere;"
+          }
+        ]
+      },
+      "layer1": {
+        "explanation_provided": true,
+        "num_retrieved_chunks": 4,
+        "num_citations": 1
+      },
+      "layer2": {
+        "factual_existence": {
+          "score": 1,
+          "percentage": 100.0
+        },
+        "factual_faithfulness": {
+          "score": 5,
+          "percentage": 100.0
+        },
+        "query_relevance": {
+          "score": 4,
+          "percentage": 80.0
+        },
+        "legal_precision": {
+          "score": 4,
+          "percentage": 100.0
+        },
+        "clarity": {
+          "score": 3,
+          "percentage": 100.0
+        },
+        "citation_quality": {
+          "score": 3,
+          "percentage": 60.0
+        },
+        "explanation_from_citations": {
+          "score": 3,
+          "percentage": 60.0
+        },
+        "total": {
+          "score": 23,
+          "percentage": 82.14285714285714
+        }
+      }
+    },
+    {
+      "question_id": "g2",
+      "question": "My business crossed the GST threshold last month. By when must I register?",
+      "rag_output": {
+        "answer_found": false,
+        "act_name": null,
+        "section": null,
+        "explanation": null,
+        "citations": []
+      },
+      "layer1": {
+        "explanation_provided": false,
+        "num_retrieved_chunks": 5,
+        "num_citations": 0
+      },
+      "layer2": {
+        "factual_existence": {
+          "score": 1,
+          "percentage": 100.0
+        },
+        "factual_faithfulness": {
+          "score": 5,
+          "percentage": 100.0
+        },
+        "query_relevance": {
+          "score": 5,
+          "percentage": 100.0
+        },
+        "legal_precision": {
+          "score": 4,
+          "percentage": 100.0
+        },
+        "clarity": {
+          "score": 3,
+          "percentage": 100.0
+        },
+        "citation_quality": {
+          "score": 5,
+          "percentage": 100.0
+        },
+        "explanation_from_citations": {
+          "score": 5,
+          "percentage": 100.0
+        },
+        "total": {
+          "score": 28,
+          "percentage": 100.0
+        }
+      }
+    },
+    {
+      "question_id": "m1",
+      "question": "I was caught driving without a licence. What is the penalty?",
+      "rag_output": {
+        "answer_found": true,
+        "act_name": null,
+        "section": null,
+        "explanation": "The text does not provide specific information about penalties for driving without a license.",
+        "citations": []
+      },
+      "layer1": {
+        "explanation_provided": true,
+        "num_retrieved_chunks": 5,
+        "num_citations": 0
+      },
+      "layer2": {
+        "factual_existence": {
+          "score": 1,
+          "percentage": 100.0
+        },
+        "factual_faithfulness": {
+          "score": 5,
+          "percentage": 100.0
+        },
+        "query_relevance": {
+          "score": 5,
+          "percentage": 100.0
+        },
+        "legal_precision": {
+          "score": 4,
+          "percentage": 100.0
+        },
+        "clarity": {
+          "score": 3,
+          "percentage": 100.0
+        },
+        "citation_quality": {
+          "score": 5,
+          "percentage": 100.0
+        },
+        "explanation_from_citations": {
+          "score": 5,
+          "percentage": 100.0
+        },
+        "total": {
+          "score": 28,
+          "percentage": 100.0
+        }
+      }
+    }
+  ]
+}

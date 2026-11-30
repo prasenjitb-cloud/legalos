@@ -1,15 +1,24 @@
 import os
 import json
 import argparse
+import langchain_ollama
 
 import chatbot.legalos_rag.runRag
-import chatbot.legalos_rag.queryRewriter
+import chatbot.legalos_rag.workflow
 import pathlib
 import chatbot.legalos_rag
+import chatbot.legalos_rag.retrieval.retriever as retriever
+import chatbot.legalos_rag.sources.acts
 
 # -------------------- SINGLE RAG INVOCATION --------------------
 
-def run_rag(query: str, db_path: str, prompt_template: str, slm) -> tuple:
+def run_rag(
+    query: str,
+    db_path: str,
+    prompt_template: str,
+    slm,
+    rag_graph=None,
+) -> tuple:
     """
     Perform one RAG run: retrieve relevant chunks, generate answer, and return result.
 
@@ -22,31 +31,27 @@ def run_rag(query: str, db_path: str, prompt_template: str, slm) -> tuple:
         db_path: Path to the Qdrant vector database.
         prompt_template: Full prompt template string for the RAG invoker.
         slm: Small Language Model instance.
+        rag_graph: Optional precompiled workflow to reuse across calls.
 
     Returns:
         (result, retrieved_chunks, final_prompt, queries) when chunks were found.
         (None, [], None, queries) when no relevant chunks were retrieved.
     """
 
-    # Step 1: rewrite query into legal terms and generate alternative phrasing
-    queries = chatbot.legalos_rag.queryRewriter.rewrite_and_expand(query, slm)
-
-    # Step 2: retrieve chunks for all query variants (deduplicated by pdf_number + page)
-    retrieved_chunks = chatbot.legalos_rag.runRag.getFactsMulti(
-        queries=queries,
-        db_path=db_path,
+    # Direct callers may pass a graph that is already compiled.
+    graph = rag_graph or chatbot.legalos_rag.workflow.build_rag_graph(
+        db_path=str(db_path),
+        prompt_template=prompt_template,
+        slm=slm,
     )
-    if not retrieved_chunks:
-        return (None, [], None, queries)
-
-    # Step 3: generate answer using the original query (more natural for the SLM)
-    result, final_prompt = chatbot.legalos_rag.runRag.invoker(
-        slm,
-        retrieved_chunks,
-        query,
-        prompt_template,
+    state = graph.invoke({"query": query})
+    retrieved_chunks = state.get("retrieved_chunks", "")
+    return (
+        state.get("result"),
+        retrieved_chunks if retrieved_chunks else [],
+        state.get("final_prompt"),
+        state.get("rewritten_queries", [query]),
     )
-    return (result, retrieved_chunks, final_prompt, queries)
 
 
 # -------------------- INTERACTIVE QUESTIONING --------------------
@@ -66,7 +71,16 @@ def run_rag_loop(
     Enters a loop that repeatedly asks for a legal question, runs a single RAG
     invocation via run_rag(), logs the run to the configured JSONL file, and
     displays the answer and citations. Handles exit commands and empty input.
+
+    The graph is compiled once before entering the loop.
     """
+
+    # Reuse one graph for the full interactive session.
+    graph = chatbot.legalos_rag.workflow.build_rag_graph(
+        db_path=str(db_path),
+        prompt_template=prompt_template,
+        slm=slm,
+    )
 
     while True:
         query = input("\nAsk a legal question (type 'exit' to quit): ").strip()
@@ -80,7 +94,13 @@ def run_rag_loop(
             print("Empty question. Try again.")
             continue
 
-        result, _, final_prompt, _ = run_rag(query, db_path, prompt_template, slm)
+        result, _, final_prompt, _ = run_rag(
+            query,
+            db_path,
+            prompt_template,
+            slm,
+            rag_graph=graph,
+        )
 
         if result is None:
             print("\nAnswer:\n Not found in the documents")
@@ -106,6 +126,76 @@ def run_rag_loop(
             for c in result.citations:
                 print(c.page, c.quote)
 
+
+def _agentic_steps(state: dict) -> dict:
+    """
+    Return what each agentic step produced, with sections shown by ID.
+    """
+
+    answers = []
+    for ask, answer in zip(state["asks"], state["answers"]):
+        answers.append({
+            "ask": ask,
+            "selected": [item["source_id"] for item in answer["sections"]],
+            "lead": answer["lead"],
+            "kept": [{"text": item["text"], "quote": item["quote"],
+                      "section": item["section"]["source_id"]} for item in answer["sentences"]],
+            "dropped": answer["dropped"],
+        })
+    return {
+        "parts": state["parts"],
+        "searches": state["searches"],
+        "evidence": [item["source_id"] for item in state["evidence"]],
+        "asks": state["asks"],
+        "answers": answers,
+        "reply": state["reply"],
+    }
+
+
+def run_agentic_loop(config: dict) -> None:
+    """
+    Run the interactive session with the agentic split -> retrieve -> answer graph.
+    """
+
+    # Phase one (split, rewrite) and phase two (asks, select, write) models.
+    phase_one = langchain_ollama.ChatOllama(
+        model=config["model"]["model_name"], temperature=0, options={"seed": 0}
+    )
+    answer_model = langchain_ollama.ChatOllama(
+        model=config["answer_model"], temperature=0, options={"seed": 0}
+    )
+    # Load the Acts and the vector database once for the whole session.
+    acts = chatbot.legalos_rag.sources.acts.load_acts(config)
+    vectorstore = retriever.open_vectorstore(config["vectordbpath"])
+    graph = chatbot.legalos_rag.workflow.build_agentic_graph(
+        acts, vectorstore, phase_one, answer_model, config["prompts"]
+    )
+
+    while True:
+        query = input("\nAsk a legal question (type 'exit' to quit): ").strip()
+
+        # Check for exit commands
+        if query.lower() in {"exit", "quit", "q"}:
+            print("Exiting.")
+            break
+
+        if not query:
+            print("Empty question. Try again.")
+            continue
+
+        state = graph.invoke({"query": query})
+        print(state["reply"])
+
+        # Log every step of the run as one JSON line, like the original loop.
+        chatbot.legalos_rag.runRag.log_rag_run(
+            query=query,
+            final_prompt=None,
+            output=_agentic_steps(state),
+            model=f"{config['model']['model_name']} + {config['answer_model']}",
+            log_file=pathlib.Path(config["logging"]["logfile"]),
+            exclude_model_name=config["logging"]["exclude_model_name"],
+            exclude_prompt=config["logging"]["exclude_prompt"],
+        )
 
 
 # -------------------- ENTRY POINT --------------------
@@ -135,6 +225,11 @@ def main():
     # Load configuration from JSON file
     with config_path.open("r", encoding="utf-8") as f:
         config: dict = json.load(f)
+
+    # The agentic config has a second model for writing answers.
+    if "answer_model" in config:
+        run_agentic_loop(config)
+        return
 
     # Validate config and initialize SLM (returns 5 values)
     db_path, prompt_template, slm, model_name, logging = chatbot.legalos_rag.ensure_requirements(config)
