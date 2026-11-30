@@ -36,47 +36,37 @@ _REWRITER_PROMPT_TEMPLATE = (
     "RULES:\n"
     "- Do NOT guess or name any specific Act or law.\n"
     "- Replace informal words with legal terms "
-    '(e.g. "left me" → "desertion", "fake product" → "defective goods", '
-    '"kicked out" → "eviction", "personal messages" → "unwelcome conduct of sexual nature").\n'
+    '(e.g. "kicked out" → "eviction", "not paid" → "non-payment of wages", '
+    '"took my land" → "encroachment").\n'
     "- Keep ALL key concepts from the original question.\n"
     "- Keep each query under 15 words.\n"
     "- rewritten = the main legal issue in statutory language.\n"
     "- variant = a related concept (remedy, procedure, penalty, or a different angle).\n\n"
     "EXAMPLES:\n\n"
-    "Query: My boss sends me personal messages at night. Is this harassment?\n"
+    "Query: My landlord won't give back my security deposit after I moved out.\n"
     "{{\n"
-    '  "rewritten": "definition of sexual harassment unwelcome conduct at workplace",\n'
-    '  "variant": "complaint procedure for sexual harassment by employer at workplace"\n'
+    '  "rewritten": "refund of security deposit by landlord on termination of tenancy",\n'
+    '  "variant": "remedy against landlord for wrongful retention of deposit"\n'
     "}}\n\n"
-    "Query: My husband left me 5 years ago. Can I remarry?\n"
+    "Query: My employer hasn't paid my salary for three months.\n"
     "{{\n"
-    '  "rewritten": "divorce on ground of desertion by spouse",\n'
-    '  "variant": "dissolution of marriage when spouse not heard of for seven years"\n'
+    '  "rewritten": "non-payment of wages by employer",\n'
+    '  "variant": "claim for delayed wages and penalty on employer"\n'
     "}}\n\n"
-    "Query: My wife and I both want a divorce. I want custody of my child.\n"
+    "Query: My neighbour built a wall on part of my land.\n"
     "{{\n"
-    '  "rewritten": "mutual consent divorce and custody of minor child",\n'
-    '  "variant": "welfare of child and guardianship rights in matrimonial proceedings"\n'
+    '  "rewritten": "encroachment on private property by neighbour",\n'
+    '  "variant": "suit for possession and removal of encroachment"\n'
     "}}\n\n"
-    "Query: I sold my car but buyer hasn't transferred the RC\n"
+    "Query: My father died without a will. Do I get a share of his house?\n"
     "{{\n"
-    '  "rewritten": "transfer of ownership and registration certificate of motor vehicle",\n'
-    '  "variant": "liability of transferor when vehicle registration not transferred"\n'
+    '  "rewritten": "intestate succession to property of deceased father",\n'
+    '  "variant": "share of legal heirs in inherited residential property"\n'
     "}}\n\n"
-    "Query: I got a fake product and seller won't refund\n"
+    "Query: The government office ignored my request for information.\n"
     "{{\n"
-    '  "rewritten": "complaint for defective goods and refund to consumer",\n'
-    '  "variant": "unfair trade practice and consumer right to seek redressal"\n'
-    "}}\n\n"
-    "Query: I want to file a complaint but my company has no Internal Committee\n"
-    "{{\n"
-    '  "rewritten": "complaint of sexual harassment when no internal complaints committee exists",\n'
-    '  "variant": "constitution of local committee for workplace harassment complaints"\n'
-    "}}\n\n"
-    "Query: A student told me about abuse at home. Am I required to report it?\n"
-    "{{\n"
-    '  "rewritten": "mandatory reporting of child abuse and offence of non-reporting",\n'
-    '  "variant": "penalty for failure to report child in need of care and protection"\n'
+    '  "rewritten": "failure to supply requested information within prescribed time",\n'
+    '  "variant": "appeal against refusal of information request"\n'
     "}}\n\n"
     "Output ONLY the JSON object below — no explanation, no extra text.\n\n"
     "{format_instructions}\n\n"
