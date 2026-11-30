@@ -1,0 +1,13 @@
+{
+  "source_directory": "./factsDB/actSections",
+  "pdf_directory": "./factsDB/centralActPdfs/data",
+  "review_file": "./factsDB/actSections/review.json",
+  "sources": [
+    {"act_id": "posh_2013", "act_name": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013", "snapshot_file": "posh_2013.json"},
+    {"act_id": "hma_1955", "act_name": "Hindu Marriage Act, 1955", "snapshot_file": "hma_1955.json"},
+    {"act_id": "mva_1988", "act_name": "Motor Vehicles Act, 1988", "snapshot_file": "mva_1988.json"},
+    {"act_id": "jja_2015", "act_name": "Juvenile Justice (Care and Protection of Children) Act, 2015", "snapshot_file": "jja_2015.json"},
+    {"act_id": "cgst_2017", "act_name": "Central Goods and Services Tax Act, 2017", "snapshot_file": "cgst_2017.json"},
+    {"act_id": "cpa_2019", "act_name": "Consumer Protection Act, 2019", "snapshot_file": "cpa_2019.json"}
+  ]
+}
